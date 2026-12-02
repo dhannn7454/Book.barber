@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <!-- Lucide Icons (CDN) + application script -->
@@ -20,7 +21,7 @@
 </head>
 <body>
 
-  <!-- ============ HEADER + PROGRESS INDICATOR ============ -->
+  <!-- ============ HEADER + PROGRESS INDICATOR (Pelanggan) ============ -->
   <header class="app-header" id="app-header" hidden>
     <div class="container header-inner">
       <div class="brand">book<span class="brand-dot">.</span>barber</div>
@@ -47,10 +48,19 @@
           <span class="progress-label">Bayar</span>
         </li>
       </ol>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm header-action" id="btn-mybooking">
+          <i data-lucide="clipboard-list" aria-hidden="true"></i> <span class="btn-label">Booking Saya</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm header-action" id="btn-logout-customer" aria-label="Keluar dari akun">
+          <i data-lucide="log-out" aria-hidden="true"></i> <span class="btn-label">Keluar</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container app-main">
+  <main class="container app-main" id="app-main">
 
     <!-- ============ 1. HALAMAN LOGIN ============ -->
     <section class="page" id="page-login" aria-labelledby="login-title">
@@ -58,6 +68,24 @@
         <div class="brand brand-lg">book<span class="brand-dot">.</span>barber</div>
         <h1 id="login-title">Masuk ke akunmu</h1>
         <p class="page-sub">Booking cukur tanpa antre</p>
+
+        <div class="role-picker" role="group" aria-label="Pilih role">
+          <button type="button" class="role-card active" data-role="pelanggan" aria-pressed="true">
+            <i data-lucide="user" aria-hidden="true"></i>
+            <span class="role-name">Pelanggan</span>
+            <span class="role-desc">Booking cukur</span>
+          </button>
+          <button type="button" class="role-card" data-role="barber" aria-pressed="false">
+            <i data-lucide="scissors" aria-hidden="true"></i>
+            <span class="role-name">Barber</span>
+            <span class="role-desc">Kelola booking</span>
+          </button>
+        </div>
+
+        <p class="demo-hint" id="demo-hint" hidden>
+          <i data-lucide="key-round" aria-hidden="true"></i>
+          <span>Akun demo: <strong>thorfinn</strong>, <strong>guts</strong>, <strong>musashi</strong> — password <strong>123456</strong></span>
+        </p>
 
         <form id="login-form" novalidate>
           <div class="field">
@@ -79,6 +107,8 @@
             </div>
             <p class="field-error" id="password-error" role="alert"></p>
           </div>
+
+          <p class="field-error form-error" id="login-error" role="alert"></p>
 
           <button type="submit" class="btn btn-primary btn-block">
             Masuk <i data-lucide="arrow-right" aria-hidden="true"></i>
@@ -204,7 +234,7 @@
       </div>
     </section>
 
-    <!-- ============ 6. HALAMAN KONFIRMASI BOOKING ============ -->
+    <!-- ============ 6. HALAMAN KONFIRMASI BOOKING (diajukan) ============ -->
     <section class="page" id="page-success" aria-labelledby="success-title">
       <div class="success-wrap">
         <div class="success-badge" aria-hidden="true">
@@ -214,10 +244,14 @@
           </svg>
         </div>
 
-        <h1 id="success-title">Sukses dibooking!</h1>
-        <p class="page-sub">Sampai jumpa di barbershop</p>
+        <h1 id="success-title">Booking berhasil diajukan!</h1>
+        <p class="page-sub">Menunggu konfirmasi dari barber</p>
 
         <div class="success-details">
+          <div class="detail-row">
+            <i data-lucide="clipboard-check" aria-hidden="true"></i>
+            <div><span>ID Booking</span><strong id="ok-id">—</strong></div>
+          </div>
           <div class="detail-row">
             <i data-lucide="user" aria-hidden="true"></i>
             <div><span>Barber</span><strong id="ok-barber">—</strong></div>
@@ -238,15 +272,193 @@
             <i data-lucide="badge-check" aria-hidden="true"></i>
             <div><span>Total harga</span><strong id="ok-total">—</strong></div>
           </div>
+          <div class="detail-row">
+            <i data-lucide="hourglass" aria-hidden="true"></i>
+            <div><span>Status booking</span><strong><span class="badge badge-menunggu" id="ok-status">Menunggu Validasi</span></strong></div>
+          </div>
         </div>
 
-        <button type="button" class="btn btn-primary btn-block" id="btn-home">
-          Kembali ke beranda <i data-lucide="home" aria-hidden="true"></i>
-        </button>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" id="btn-mybooking-success">
+            <i data-lucide="clipboard-list" aria-hidden="true"></i> Lihat Booking Saya
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-home">
+            Kembali ke beranda <i data-lucide="home" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </section>
 
+    <!-- ============ 7. HALAMAN BOOKING SAYA (Pelanggan) ============ -->
+    <section class="page" id="page-mybooking" aria-labelledby="mybooking-title">
+      <div class="page-head">
+        <h1 id="mybooking-title">Booking Saya</h1>
+        <p class="page-sub">Pantau perkembangan pemesananmu di sini</p>
+      </div>
+
+      <div id="mybooking-list" class="booking-list"></div>
+    </section>
+
   </main>
+
+  <!-- ============ BARBER DASHBOARD (Role Barber) ============ -->
+  <div id="barber-app" hidden>
+    <aside class="bp-sidebar">
+      <div class="brand">book<span class="brand-dot">.</span>barber</div>
+
+      <div class="bp-user">
+        <span class="bp-avatar" id="bp-avatar" aria-hidden="true">T</span>
+        <span class="bp-user-info">
+          <strong id="bp-username">Barber</strong>
+          <small>Barber</small>
+        </span>
+      </div>
+
+      <nav class="bp-nav" aria-label="Menu barber">
+        <button type="button" class="bp-nav-item active" data-bp="bp-dashboard">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i> Dashboard
+        </button>
+        <button type="button" class="bp-nav-item" data-bp="bp-bookings">
+          <i data-lucide="clipboard-list" aria-hidden="true"></i> Daftar Booking
+        </button>
+        <button type="button" class="bp-nav-item" data-bp="bp-jadwal">
+          <i data-lucide="calendar-clock" aria-hidden="true"></i> Jadwal Saya
+        </button>
+        <button type="button" class="bp-nav-item" data-bp="bp-riwayat">
+          <i data-lucide="history" aria-hidden="true"></i> Riwayat Booking
+        </button>
+        <button type="button" class="bp-nav-item bp-logout" data-bp="logout">
+          <i data-lucide="log-out" aria-hidden="true"></i> Keluar
+        </button>
+      </nav>
+
+      <p class="bp-sidebar-note">Mockup frontend — tanpa backend.</p>
+    </aside>
+
+    <main class="bp-main">
+
+      <!-- Dashboard -->
+      <section class="bp-panel active" id="bp-dashboard" aria-labelledby="bp-dash-title">
+        <div class="bp-head">
+          <h1 id="bp-dash-title">Barber Dashboard</h1>
+          <p class="page-sub">Halo, <strong id="bp-greeting">Barber</strong> — inilah ringkasan aktivitasmu</p>
+        </div>
+
+        <div class="stat-grid" id="stat-grid"></div>
+
+        <div class="section-block">
+          <h2 class="section-title"><i data-lucide="hourglass" aria-hidden="true"></i> Menunggu validasi</h2>
+          <div id="dash-pending" class="booking-list"></div>
+        </div>
+      </section>
+
+      <!-- Daftar Booking -->
+      <section class="bp-panel" id="bp-bookings" aria-labelledby="bp-bookings-title">
+        <div class="bp-head">
+          <h1 id="bp-bookings-title">Daftar Booking</h1>
+          <p class="page-sub">Pemesanan pelanggan yang masuk untukmu</p>
+        </div>
+        <div id="booking-list" class="booking-list"></div>
+      </section>
+
+      <!-- Detail Booking -->
+      <section class="bp-panel" id="bp-detail" aria-labelledby="bp-detail-title">
+        <div class="bp-head bp-head-row">
+          <div>
+            <h1 id="bp-detail-title">Detail Booking</h1>
+            <p class="page-sub" id="detail-sub">Informasi lengkap pemesanan pelanggan</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-detail-back">
+            <i data-lucide="arrow-left" aria-hidden="true"></i> Kembali
+          </button>
+        </div>
+        <div id="detail-content"></div>
+      </section>
+
+      <!-- Jadwal Saya -->
+      <section class="bp-panel" id="bp-jadwal" aria-labelledby="bp-jadwal-title">
+        <div class="bp-head">
+          <h1 id="bp-jadwal-title">Jadwal Saya</h1>
+          <p class="page-sub">Jadwal layanan berdasarkan hari dan tanggal</p>
+        </div>
+
+        <div class="legend" aria-label="Keterangan warna status">
+          <span class="legend-item"><i class="dot dot-dikonfirmasi"></i> Dikonfirmasi</span>
+          <span class="legend-item"><i class="dot dot-menunggu"></i> Menunggu validasi</span>
+          <span class="legend-item"><i class="dot dot-ditolak"></i> Ditolak</span>
+          <span class="legend-item"><i class="dot dot-berlangsung"></i> Sedang berlangsung</span>
+          <span class="legend-item"><i class="dot dot-selesai"></i> Selesai</span>
+        </div>
+
+        <div id="jadwal-content"></div>
+      </section>
+
+      <!-- Riwayat Booking -->
+      <section class="bp-panel" id="bp-riwayat" aria-labelledby="bp-riwayat-title">
+        <div class="bp-head">
+          <h1 id="bp-riwayat-title">Riwayat Booking</h1>
+          <p class="page-sub">Seluruh riwayat transaksi layananmu</p>
+        </div>
+
+        <div class="revenue-bar">
+          <span><i data-lucide="wallet" aria-hidden="true"></i> Pendapatan (layanan selesai &amp; terbayar)</span>
+          <strong id="riwayat-revenue">Rp0</strong>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-field filter-search">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input type="search" id="f-search" placeholder="Cari nama pelanggan" aria-label="Cari nama pelanggan" />
+          </div>
+          <div class="filter-field">
+            <label for="f-date" class="filter-label">Tanggal</label>
+            <input type="date" id="f-date" aria-label="Filter tanggal" />
+          </div>
+          <div class="filter-field">
+            <label for="f-status" class="filter-label">Status</label>
+            <select id="f-status" aria-label="Filter status booking">
+              <option value="">Semua status</option>
+              <option value="selesai">Selesai</option>
+              <option value="ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-package" class="filter-label">Paket</label>
+            <select id="f-package" aria-label="Filter paket cukur">
+              <option value="">Semua paket</option>
+              <option value="standar">Standar</option>
+              <option value="premium">Premium</option>
+              <option value="gold">Gold</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="f-reset">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+
+        <div id="riwayat-list" class="booking-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ MODAL KONFIRMASI ============ -->
+  <div class="modal-overlay" id="modal-root" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Tutup dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <h3 id="modal-title">Konfirmasi</h3>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST NOTIFICATIONS ============ -->
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
 
 </body>
 </html>

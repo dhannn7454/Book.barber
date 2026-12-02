@@ -984,3 +984,1107 @@ button { font-family: inherit; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   BAGIAN BARU — Role login, Barber Dashboard, Booking Saya
+   ========================================================= */
+
+/* ---------- Utility tambahan ---------- */
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.83rem;
+  gap: 7px;
+}
+
+.btn-sm svg { width: 15px; height: 15px; }
+
+.btn-danger {
+  background: #E2726B;
+  color: #15120F;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #EC857F;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(226, 114, 107, 0.28);
+}
+
+.header-action { flex: none; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.gold-text { color: var(--gold); }
+
+/* ---------- Role picker (login) ---------- */
+.role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 14px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.role-card svg {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 3px;
+}
+
+.role-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(223, 165, 72, 0.5);
+  color: var(--text);
+}
+
+.role-card.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  color: var(--gold);
+}
+
+.role-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.role-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.role-card.active .role-desc { color: rgba(223, 165, 72, 0.8); }
+
+.demo-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: -6px 0 18px;
+  padding: 10px 12px;
+  background: var(--gold-soft);
+  border: 1px dashed rgba(223, 165, 72, 0.45);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.demo-hint svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.demo-hint strong { color: var(--text); font-weight: 600; }
+
+.form-error { min-height: 16px; margin-top: -4px; text-align: center; }
+
+/* ---------- Aksi halaman sukses ---------- */
+.success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.success-actions .btn { flex: 1; min-width: 200px; }
+
+/* ---------- Badge status ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-menunggu {
+  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.4);
+  color: #FACC15;
+}
+
+.badge-dikonfirmasi {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ADE80;
+}
+
+.badge-ditolak {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #F87171;
+}
+
+.badge-berlangsung {
+  background: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: #60A5FA;
+}
+
+.badge-selesai {
+  background: rgba(169, 162, 154, 0.1);
+  border-color: rgba(169, 162, 154, 0.4);
+  color: var(--muted);
+}
+
+/* ---------- Kartu booking (daftar / riwayat / booking saya) ---------- */
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.booking-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.booking-card:hover {
+  border-color: rgba(223, 165, 72, 0.4);
+  transform: translateY(-2px);
+}
+
+.booking-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.booking-id {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+@media (max-width: 900px) {
+  .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .booking-grid { grid-template-columns: 1fr; }
+}
+
+.bk-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bk-field span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.bk-field strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.booking-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(57, 51, 45, 0.9);
+  flex-wrap: wrap;
+}
+
+/* ---------- Catatan status (Booking Saya) ---------- */
+.status-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+}
+
+.status-note svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.note-menunggu {
+  background: rgba(250, 204, 21, 0.07);
+  border-color: rgba(250, 204, 21, 0.35);
+  color: #FACC15;
+}
+
+.note-dikonfirmasi {
+  background: rgba(74, 222, 128, 0.07);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #4ADE80;
+}
+
+.note-ditolak {
+  background: rgba(248, 113, 113, 0.07);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #F87171;
+}
+
+.note-berlangsung {
+  background: rgba(96, 165, 250, 0.07);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #60A5FA;
+}
+
+.note-selesai {
+  background: rgba(169, 162, 154, 0.07);
+  border-color: rgba(169, 162, 154, 0.35);
+  color: var(--muted);
+}
+
+.refund-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--gold-soft);
+  border: 1px dashed rgba(223, 165, 72, 0.5);
+  border-radius: var(--radius-sm);
+}
+
+.refund-box svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.refund-box div { display: flex; flex-direction: column; }
+
+.refund-box strong { font-size: 0.85rem; color: var(--gold); }
+
+.refund-box span { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- Shell Barber Dashboard ---------- */
+#barber-app {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+#barber-app[hidden] { display: none !important; }
+
+.bp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 18px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.bp-sidebar .brand { font-size: 1.2rem; }
+
+.bp-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.bp-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.bp-user-info { display: flex; flex-direction: column; min-width: 0; }
+
+.bp-user-info strong {
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp-user-info small { font-size: 0.72rem; color: var(--muted); }
+
+.bp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.bp-nav-item svg { width: 18px; height: 18px; flex: none; }
+
+.bp-nav-item:hover {
+  background: rgba(223, 165, 72, 0.08);
+  border-color: rgba(223, 165, 72, 0.35);
+  color: var(--text);
+  transform: translateX(3px);
+}
+
+.bp-nav-item.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.bp-logout { margin-top: auto; }
+
+.bp-logout:hover {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #F87171;
+}
+
+.bp-sidebar-note {
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(169, 162, 154, 0.65);
+  text-align: center;
+}
+
+.bp-main {
+  padding: 34px clamp(18px, 4vw, 42px) 70px;
+  min-width: 0;
+}
+
+.bp-panel { display: none; }
+
+.bp-panel.active {
+  display: block;
+  animation: page-in 0.4s var(--ease) both;
+}
+
+.bp-head { margin-bottom: 26px; }
+
+.bp-head h1 {
+  margin: 0 0 5px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bp-head h1:focus { outline: none; }
+
+.bp-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Kartu statistik ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 165, 72, 0.45);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.stat-icon svg { width: 21px; height: 21px; }
+
+.stat-info { display: flex; flex-direction: column; min-width: 0; }
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.stat-value.money { color: var(--gold); font-size: 1.15rem; }
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.stat-card.tone-yellow .stat-icon { background: rgba(250, 204, 21, 0.1); color: #FACC15; }
+.stat-card.tone-green .stat-icon { background: rgba(74, 222, 128, 0.1); color: #4ADE80; }
+.stat-card.tone-red .stat-icon { background: rgba(248, 113, 113, 0.1); color: #F87171; }
+.stat-card.tone-blue .stat-icon { background: rgba(96, 165, 250, 0.1); color: #60A5FA; }
+.stat-card.tone-grey .stat-icon { background: rgba(169, 162, 154, 0.1); color: var(--muted); }
+
+/* ---------- Detail booking ---------- */
+.detail-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-top .booking-id { font-size: 1.15rem; }
+
+.detail-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+@media (max-width: 900px) {
+  .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detail-field span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.detail-field strong { font-size: 0.97rem; font-weight: 600; }
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-actions .btn { flex: 1; min-width: 170px; }
+
+.detail-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(169, 162, 154, 0.06);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.detail-info svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+/* ---------- Jadwal saya ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 22px;
+  padding: 13px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dot-dikonfirmasi { background: #4ADE80; }
+.dot-menunggu { background: #FACC15; }
+.dot-ditolak { background: #F87171; }
+.dot-berlangsung { background: #60A5FA; }
+.dot-selesai { background: #A9A29A; }
+
+.jadwal-day {
+  margin-bottom: 24px;
+  animation: page-in 0.35s var(--ease) both;
+}
+
+.jadwal-day-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.jadwal-day-head svg { width: 17px; height: 17px; color: var(--gold); }
+
+.jadwal-day-head small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.jrow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.jrow:hover { transform: translateX(4px); }
+
+.jrow-menunggu { border-left-color: #FACC15; }
+.jrow-dikonfirmasi { border-left-color: #4ADE80; }
+.jrow-ditolak { border-left-color: #F87171; }
+.jrow-berlangsung { border-left-color: #60A5FA; }
+.jrow-selesai { border-left-color: #A9A29A; }
+
+.jrow-time {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--gold);
+}
+
+.jrow-info { display: flex; flex-direction: column; min-width: 0; }
+
+.jrow-info strong { font-size: 0.95rem; }
+
+.jrow-info span { font-size: 0.8rem; color: var(--muted); }
+
+.jrow-reason {
+  font-size: 0.75rem;
+  color: #F87171;
+}
+
+@media (max-width: 720px) {
+  .jrow {
+    grid-template-columns: 70px minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .jrow .badge { grid-column: 2; justify-self: start; }
+}
+
+/* ---------- Filter & pendapatan (riwayat) ---------- */
+.revenue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(223, 165, 72, 0.4);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.revenue-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.revenue-bar svg { width: 17px; height: 17px; color: var(--gold); }
+
+.revenue-bar strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.filter-field.filter-search {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 220px;
+  padding: 0 13px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.filter-field.filter-search:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.filter-field.filter-search svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--muted);
+}
+
+.filter-field.filter-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.filter-field input[type='date'],
+.filter-field select {
+  padding: 10px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.87rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.filter-field input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(0.6) saturate(3) hue-rotate(0deg);
+  cursor: pointer;
+}
+
+.filter-field select option { background: var(--card); color: var(--text); }
+
+.filter-field input[type='date']:focus,
+.filter-field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 44px 24px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty-state svg {
+  width: 42px;
+  height: 42px;
+  color: rgba(223, 165, 72, 0.55);
+}
+
+.empty-state p {
+  margin: 0;
+  max-width: 420px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.empty-state strong { color: var(--text); }
+
+/* ---------- Modal konfirmasi ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 8, 6, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.25s var(--ease) both;
+}
+
+.modal-overlay[hidden] { display: none !important; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  position: relative;
+  width: min(470px, 100%);
+  padding: 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  animation: modal-in 0.3s var(--ease) both;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal h3 {
+  margin: 0 34px 12px 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+.modal-close svg { width: 16px; height: 16px; }
+
+.modal-body {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.modal-body p { margin: 0 0 10px; }
+
+.modal-body strong { color: var(--text); }
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.modal-actions .btn { min-width: 130px; }
+
+.reject-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.reject-chip {
+  padding: 7px 13px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.reject-chip:hover,
+.reject-chip.selected {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #F87171;
+  color: #F87171;
+}
+
+.reject-textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 11px 13px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.reject-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.reject-textarea.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(226, 114, 107, 0.14);
+}
+
+/* ---------- Toast ---------- */
+#toast-root {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 360px;
+  padding: 13px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  font-size: 0.87rem;
+  font-weight: 500;
+  animation: toast-in 0.35s var(--ease) both;
+}
+
+.toast.leaving { animation: toast-out 0.3s var(--ease) both; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+.toast svg { width: 18px; height: 18px; flex: none; }
+
+.toast-success { border-left-color: #4ADE80; }
+.toast-success svg { color: #4ADE80; }
+
+.toast-error { border-left-color: #F87171; }
+.toast-error svg { color: #F87171; }
+
+.toast-info { border-left-color: #60A5FA; }
+.toast-info svg { color: #60A5FA; }
+
+/* ---------- Responsive shell barber ---------- */
+@media (max-width: 900px) {
+  #barber-app { grid-template-columns: 1fr; }
+
+  .bp-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .bp-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .bp-nav-item { padding: 9px 12px; font-size: 0.83rem; }
+
+  .bp-nav-item:hover { transform: none; }
+
+  .bp-logout { margin-top: 0; }
+
+  .bp-sidebar-note { display: none; }
+
+  .bp-main { padding: 24px 16px 60px; }
+
+  .success-actions .btn { min-width: 100%; }
+
+  .header-action .btn-label { display: none; }
+
+  .header-action { padding: 9px 11px; }
+}
