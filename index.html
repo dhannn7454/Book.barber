@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15120F" />
+  <meta name="description" content="book.barber — Booking cukur tanpa antre. Mockup interaktif frontend." />
+  <title>book.barber — Booking cukur tanpa antre</title>
+
+  <!-- Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Lucide Icons (CDN) + application script -->
+  <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ HEADER + PROGRESS INDICATOR ============ -->
+  <header class="app-header" id="app-header" hidden>
+    <div class="container header-inner">
+      <div class="brand">book<span class="brand-dot">.</span>barber</div>
+
+      <ol class="progress" id="progress" aria-label="Tahapan pemesanan">
+        <li class="progress-step" data-step="page-barber">
+          <span class="progress-index">1</span>
+          <i class="progress-check" data-lucide="check" aria-hidden="true"></i>
+          <span class="progress-label">Barber</span>
+        </li>
+        <li class="progress-step" data-step="page-schedule">
+          <span class="progress-index">2</span>
+          <i class="progress-check" data-lucide="check" aria-hidden="true"></i>
+          <span class="progress-label">Jadwal</span>
+        </li>
+        <li class="progress-step" data-step="page-package">
+          <span class="progress-index">3</span>
+          <i class="progress-check" data-lucide="check" aria-hidden="true"></i>
+          <span class="progress-label">Paket</span>
+        </li>
+        <li class="progress-step" data-step="page-payment">
+          <span class="progress-index">4</span>
+          <i class="progress-check" data-lucide="check" aria-hidden="true"></i>
+          <span class="progress-label">Bayar</span>
+        </li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="container app-main">
+
+    <!-- ============ 1. HALAMAN LOGIN ============ -->
+    <section class="page" id="page-login" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="brand brand-lg">book<span class="brand-dot">.</span>barber</div>
+        <h1 id="login-title">Masuk ke akunmu</h1>
+        <p class="page-sub">Booking cukur tanpa antre</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input-wrap" id="username-wrap">
+              <i data-lucide="user" aria-hidden="true"></i>
+              <input type="text" id="username" name="username" placeholder="Masukkan username"
+                     autocomplete="username" aria-describedby="username-error" />
+            </div>
+            <p class="field-error" id="username-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap" id="password-wrap">
+              <i data-lucide="lock" aria-hidden="true"></i>
+              <input type="password" id="password" name="password" placeholder="Masukkan password"
+                     autocomplete="current-password" aria-describedby="password-error" />
+            </div>
+            <p class="field-error" id="password-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Masuk <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ 2. HALAMAN PEMILIHAN BARBER ============ -->
+    <section class="page" id="page-barber" aria-labelledby="barber-title">
+      <div class="page-head">
+        <h1 id="barber-title">Selamat datang</h1>
+        <p class="page-sub">Pilih barber favoritmu</p>
+      </div>
+
+      <div class="card-grid" id="barber-grid"></div>
+
+      <p class="hint" id="barber-hint">Pilih salah satu barber untuk melanjutkan.</p>
+
+      <div class="actions actions-end">
+        <button type="button" class="btn btn-primary" id="btn-next-barber" disabled>
+          Lanjut <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 3. HALAMAN PEMILIHAN JADWAL ============ -->
+    <section class="page" id="page-schedule" aria-labelledby="schedule-title">
+      <div class="page-head">
+        <h1 id="schedule-title">Pilih jadwal</h1>
+        <p class="page-sub">Tentukan hari, tanggal, dan jam cukurmu</p>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title"><i data-lucide="calendar" aria-hidden="true"></i> Hari &amp; tanggal</h2>
+        <div class="date-grid" id="date-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title"><i data-lucide="clock" aria-hidden="true"></i> Jam layanan</h2>
+        <div class="time-grid" id="time-grid"></div>
+      </div>
+
+      <div class="summary-inline" aria-label="Ringkasan jadwal">
+        <div class="summary-row"><span>Barber</span><strong id="sch-barber">Belum dipilih</strong></div>
+        <div class="summary-row"><span>Tanggal</span><strong id="sch-date">Belum dipilih</strong></div>
+        <div class="summary-row"><span>Jam</span><strong id="sch-time">Belum dipilih</strong></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-back-barber">
+          <i data-lucide="arrow-left" aria-hidden="true"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-next-schedule" disabled>
+          Lanjut <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 4. HALAMAN PEMILIHAN PAKET CUKUR ============ -->
+    <section class="page" id="page-package" aria-labelledby="package-title">
+      <div class="page-head">
+        <h1 id="package-title">Pilih paket cukur</h1>
+        <p class="page-sub">Sesuaikan paket dengan kebutuhanmu</p>
+      </div>
+
+      <div class="card-grid" id="package-grid"></div>
+
+      <p class="hint" id="package-hint">Pilih satu paket untuk melanjutkan.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-back-schedule">
+          <i data-lucide="arrow-left" aria-hidden="true"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-next-package" disabled>
+          Lanjut <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 5. HALAMAN PEMBAYARAN ============ -->
+    <section class="page" id="page-payment" aria-labelledby="payment-title">
+      <div class="page-head">
+        <h1 id="payment-title">Pembayaran</h1>
+        <p class="page-sub">Pilih metode pembayaran — ini simulasi, bukan transaksi nyata</p>
+      </div>
+
+      <div class="pay-layout">
+        <div class="pay-methods">
+          <div class="section-block">
+            <h2 class="section-title"><i data-lucide="banknote" aria-hidden="true"></i> Tunai</h2>
+            <div class="pay-grid" id="tunai-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title"><i data-lucide="credit-card" aria-hidden="true"></i> Non-tunai</h2>
+            <div class="pay-grid" id="bank-grid"></div>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="Ringkasan pemesanan">
+          <h2 class="section-title"><i data-lucide="receipt-text" aria-hidden="true"></i> Ringkasan pemesanan</h2>
+          <div class="summary-row"><span>Barber</span><strong id="pay-barber">—</strong></div>
+          <div class="summary-row"><span>Tanggal &amp; jam</span><strong id="pay-datetime">—</strong></div>
+          <div class="summary-row"><span>Paket layanan</span><strong id="pay-package">—</strong></div>
+          <div class="summary-row"><span>Metode pembayaran</span><strong id="pay-method">Belum dipilih</strong></div>
+          <div class="summary-row summary-total"><span>Total harga</span><strong id="pay-total">Rp0</strong></div>
+
+          <p class="note">
+            <i data-lucide="info" aria-hidden="true"></i>
+            Pembayaran hanya simulasi. Tidak ada transaksi nyata yang dilakukan.
+          </p>
+        </aside>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-back-package">
+          <i data-lucide="arrow-left" aria-hidden="true"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-pay" disabled>
+          Bayar <i data-lucide="wallet" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 6. HALAMAN KONFIRMASI BOOKING ============ -->
+    <section class="page" id="page-success" aria-labelledby="success-title">
+      <div class="success-wrap">
+        <div class="success-badge" aria-hidden="true">
+          <svg class="success-svg" viewBox="0 0 52 52" role="img">
+            <circle class="success-circle" cx="26" cy="26" r="23"></circle>
+            <path class="success-check" d="M15.5 27 L23 34.5 L37 19"></path>
+          </svg>
+        </div>
+
+        <h1 id="success-title">Sukses dibooking!</h1>
+        <p class="page-sub">Sampai jumpa di barbershop</p>
+
+        <div class="success-details">
+          <div class="detail-row">
+            <i data-lucide="user" aria-hidden="true"></i>
+            <div><span>Barber</span><strong id="ok-barber">—</strong></div>
+          </div>
+          <div class="detail-row">
+            <i data-lucide="scissors" aria-hidden="true"></i>
+            <div><span>Paket layanan</span><strong id="ok-package">—</strong></div>
+          </div>
+          <div class="detail-row">
+            <i data-lucide="calendar" aria-hidden="true"></i>
+            <div><span>Tanggal &amp; jam</span><strong id="ok-datetime">—</strong></div>
+          </div>
+          <div class="detail-row">
+            <i data-lucide="wallet" aria-hidden="true"></i>
+            <div><span>Metode pembayaran</span><strong id="ok-method">—</strong></div>
+          </div>
+          <div class="detail-row detail-total">
+            <i data-lucide="badge-check" aria-hidden="true"></i>
+            <div><span>Total harga</span><strong id="ok-total">—</strong></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="btn-home">
+          Kembali ke beranda <i data-lucide="home" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
